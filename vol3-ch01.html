@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Jianghu Tape &middot; Chapter Forty-One &middot; The Quiet Majority</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root{
+    --paper:#f4ecdc;
+    --paper-deep:#e8dec6;
+    --ink:#1d1a14;
+    --ink-soft:#4a4233;
+    --teal:#3d6b5b;
+    --gold:#a07c3a;
+    --seal:#a8312a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Georgia,"Times New Roman","Noto Serif SC",serif;
+    font-size:18px;
+    line-height:1.85;
+    padding:60px 20px 100px;
+    background-image:
+      radial-gradient(ellipse 800px 600px at 10% 20%,rgba(160,124,58,.06),transparent 60%),
+      radial-gradient(ellipse 600px 800px at 90% 80%,rgba(168,49,42,.05),transparent 60%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0.08 0'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
+  }
+  .frame{max-width:620px;margin:0 auto;position:relative}
+  .progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--seal),var(--gold));width:0;z-index:99;transition:width .15s ease}
+  .kicker{
+    text-align:center;
+    font-size:12px;
+    letter-spacing:.42em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:18px;
+    padding-bottom:14px;
+    border-bottom:1px solid rgba(29,26,20,.18);
+  }
+  h1{
+    font-weight:700;
+    font-size:40px;
+    line-height:1.2;
+    text-align:center;
+    margin:14px 0 10px;
+    letter-spacing:.01em;
+  }
+  .byline{
+    text-align:center;
+    font-size:15px;
+    font-style:italic;
+    color:var(--ink-soft);
+    letter-spacing:.08em;
+    margin-bottom:6px;
+  }
+  .sub-kicker{
+    text-align:center;
+    font-size:15px;
+    color:var(--ink-soft);
+    letter-spacing:.18em;
+    margin-bottom:38px;
+  }
+  .section{margin:48px 0;position:relative}
+  .section-head{
+    display:flex;align-items:baseline;gap:14px;
+    border-bottom:1.5px solid var(--ink);
+    padding-bottom:10px;
+    margin-bottom:22px;
+  }
+  .section-num{
+    font-weight:700;
+    font-size:20px;
+    color:var(--seal);
+    white-space:nowrap;
+    letter-spacing:.22em;
+  }
+  .section-title{
+    font-weight:600;
+    font-size:23px;
+    letter-spacing:.02em;
+    flex:1;
+  }
+  .section-sub{
+    font-size:12px;
+    color:var(--ink-soft);
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+  p{margin:0 0 1.1em;text-align:justify;text-justify:inter-word}
+  .lead p:first-of-type::first-letter{
+    font-weight:700;
+    font-size:66px;
+    line-height:.85;
+    float:left;
+    padding:6px 10px 0 0;
+    color:var(--seal);
+  }
+  .pull{
+    font-size:21px;
+    line-height:1.7;
+    color:var(--ink);
+    border-left:3px solid var(--seal);
+    padding:6px 0 6px 18px;
+    margin:28px 0;
+    font-style:italic;
+  }
+  .data{
+    background:rgba(255,255,255,.45);
+    border:1px solid rgba(29,26,20,.18);
+    padding:14px 18px;
+    margin:22px 0;
+    font-size:15px;
+    line-height:1.75;
+    color:var(--ink-soft);
+  }
+  .data strong{color:var(--ink);font-weight:600}
+  .data ul{list-style:none;margin:8px 0 0}
+  .data li{margin-bottom:5px}
+  .chg{font-weight:600;color:var(--ink)}
+  .aside{
+    position:absolute;
+    right:-150px;
+    width:130px;
+    font-size:13px;
+    line-height:1.7;
+    color:var(--ink-soft);
+    border-left:1px solid rgba(29,26,20,.2);
+    padding-left:12px;
+    font-family:Georgia,serif;
+    font-style:italic;
+  }
+  @media (max-width:820px){.aside{display:none}}
+  .old-account{
+    background:rgba(160,124,58,.07);
+    border-left:3px solid var(--gold);
+    padding:16px 18px;
+    margin:24px 0;
+    font-size:16px;
+  }
+  .old-account-head{
+    font-weight:700;
+    color:var(--gold);
+    font-size:14px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  .diff-note{
+    font-size:14px;
+    color:var(--ink-soft);
+    border-top:1px dashed rgba(160,124,58,.4);
+    margin-top:10px;
+    padding-top:8px;
+    font-style:italic;
+  }
+  .warn{
+    background:rgba(168,49,42,.06);
+    border:1px solid rgba(168,49,42,.25);
+    padding:10px 14px;
+    margin:18px 0;
+    font-size:15px;
+    font-style:italic;
+    color:var(--ink);
+    text-align:center;
+  }
+  svg.seal-svg{display:block;margin:44px auto;opacity:.85}
+  hr.divider{
+    border:0;
+    height:1px;
+    background:linear-gradient(90deg,transparent,rgba(29,26,20,.35),transparent);
+    margin:52px 0;
+  }
+  .footer{
+    margin-top:44px;
+    padding-top:18px;
+    border-top:1px solid rgba(29,26,20,.18);
+    font-size:13px;
+    line-height:1.75;
+    color:var(--ink-soft);
+    text-align:justify;
+  }
+  .footer .src{margin-bottom:10px}
+</style>
+</head>
+<body>
+
+<div class="frame">
+  <div class="progress" id="prog"></div>
+  <div class="kicker">A daily read of the Chinese tape</div>
+  <h1>Chapter Forty-One &middot; The Quiet Majority</h1>
+  <div class="byline">by Dan Rivers · 2026-12-03</div>
+
+  <!-- ============ ONE · NARRATIVE ============ -->
+  <div class="section lead">
+    <div class="section-head">
+      <div class="section-num">ONE</div>
+      <div class="section-title">Narrative</div>
+      <div class="section-sub">The Day</div>
+    </div>
+
+    <p>Every major index on the board finished lower on Thursday, and most of the stocks on it did not. The Shanghai Composite gave up 0.10 percent. The ChiNext lost 0.80. Yet 3,534 names closed higher against 1,866 lower, and 92 reached their daily caps against 15 at the other end. It was the sort of day that looks wrong on a headline and right on a holdings statement &mdash; a page of small red numbers with a broad, quiet bid underneath it.</p>
+    <p>All six gauges ended down. Shanghai closed at 3,664.02 from an open of 3,657.99, touching 3,673.76 and 3,649.47 along the way. Shenzhen Component fell 0.25 to 11,035.20. ChiNext, which opened almost exactly at Wednesday&rsquo;s close, ranged from 2,503.83 to 2,455.04 and finished at 2,464.51. STAR 50 lost 1.04 to 1,383.20, the weakest of the set. CSI 300 gave up 0.40 to 4,059.93; Beijing 50 was nearly flat, down 0.06 at 879.50. None of them printed a new low for the year. The declines were small, and they were everywhere.</p>
+    <p>Underneath, the count ran the other way. 3,534 stocks rose and 1,866 fell, about two in every three rising; 92 hit limit-up, the ten percent daily cap on most A-share stocks, and 15 hit limit-down. Wednesday&rsquo;s count had been 3,803 higher and 1,598 lower, with 89 limit-ups and one limit-down. The market was still a majority-up market, only a narrower one. Index watchers saw a down day. The book saw a smaller version of the day before.</p>
+    <p>Turnover fell with it. The two markets traded &yen;1.628 trillion &mdash; &yen;728.72 billion in Shanghai and &yen;899.55 billion in Shenzhen &mdash; about &yen;190 billion less than Wednesday&rsquo;s &yen;1.82 trillion. Two sessions earlier the same measure had been &yen;2.32 trillion. A lighter book is not itself a direction; it only tells you how much argument it took to move the prices that moved.</p>
+    <p>The bids collected in one corner. Chemical products rose 2.62 percent with 146 of 173 constituents higher; one stock reached its twenty percent board cap and two others their ten percent caps. Electronic chemicals gained 2.34 with 30 of 36 higher. Precious metals gained 2.23 with all eleven higher, tracking an overnight gain in gold. Chemical raw materials rose 1.57 with 51 of 57 higher, and industrial metals 1.32 with 52 of 59. The trigger was an administrative one: the state assets regulator approved the formation of a specialised chemicals group, with two listed explosives makers placed under new custody. More than ten chemical names reached their caps on the news.</p>
+    <p>The money going out came from the shelves that had led Wednesday. Semiconductors fell 1.31 with only 70 of 183 higher and carried the day&rsquo;s largest named outflow, &yen;5.890 billion. Components lost 1.27 with 17 of 61 higher and gave up &yen;4.425 billion. Communications equipment gave up &yen;3.254 billion. Together those three accounted for &yen;13.569 billion of the day&rsquo;s named outflows. Digital media fell 4.12, the weakest named industry, as an AI-drama theme lost its bid. A software-development stock reached its twenty percent cap even as its shelf recorded a net outflow &mdash; price and money pointing in different directions on the same line.</p>
+    <p>The shape of the session was flat rather than dramatic. Shanghai opened below Wednesday&rsquo;s close, spent the morning between 3,649.47 and 3,673.76 and finished near the middle. Shenzhen&rsquo;s high of 11,145.64 came before its low of 10,996.98. ChiNext closed closer to its low than its high. There was no single moment at which the day turned; it simply kept its narrow width from the first print to the last.</p>
+
+    <div class="data">
+      <strong>The session, in figures</strong>
+      <ul>
+        <li>Shanghai Composite 3,664.02, <span class="chg">&darr;0.10%</span> (open 3,657.99, high 3,673.76, low 3,649.47) &middot; Shenzhen Component 11,035.20, <span class="chg">&darr;0.25%</span> &middot; ChiNext 2,464.51, <span class="chg">&darr;0.80%</span> (high 2,503.83, low 2,455.04)</li>
+        <li>STAR 50 1,383.20, <span class="chg">&darr;1.04%</span> &middot; CSI 300 4,059.93, <span class="chg">&darr;0.40%</span> &middot; Beijing 50 879.50, <span class="chg">&darr;0.06%</span> &mdash; all six gauges lower, none at a new low for the year</li>
+        <li>Breadth (whole-market count): 3,534 up, 1,866 down; 92 limit-ups against 15 limit-downs. Wednesday&rsquo;s count: 3,803 up, 1,598 down, 89 limit-ups, 1 limit-down</li>
+        <li>Combined turnover &yen;1.628 trillion &mdash; Shanghai &yen;728.72 billion plus Shenzhen &yen;899.55 billion &mdash; about &yen;190 billion below Wednesday&rsquo;s &yen;1.82 trillion, and down from &yen;2.32 trillion two sessions earlier</li>
+        <li>Main-force money: whole market &yen;25.029 billion net out on the structured series (a Shanghai-only series reported &yen;12.37 billion out; the two are not interchangeable). Largest named inflows chemicals +&yen;1.706 billion, electronic chemicals +&yen;1.364 billion, industrial metals +&yen;0.791 billion; largest outflows semiconductors &minus;&yen;5.890 billion, components &minus;&yen;4.425 billion, communications equipment &minus;&yen;3.254 billion</li>
+        <li>Named industries: chemical products <span class="chg">&uarr;2.62%</span> (146/173) &middot; electronic chemicals <span class="chg">&uarr;2.34%</span> (30/36) &middot; precious metals <span class="chg">&uarr;2.23%</span> (11/11) &middot; software development <span class="chg">&uarr;1.72%</span> (107/130) &middot; chemical raw materials <span class="chg">&uarr;1.57%</span> (51/57) &middot; semiconductors <span class="chg">&darr;1.31%</span> (70/183) &middot; components <span class="chg">&darr;1.27%</span> (17/61) &middot; digital media <span class="chg">&darr;4.12%</span> (7/14)</li>
+        <li>Overnight (New York, Wednesday 2 December &mdash; the last session to finish before the Shanghai open on Thursday 3 December): S&amp;P 500 7,401.26, <span class="chg">&darr;0.04%</span> &middot; Nasdaq 24,689.01, <span class="chg">&darr;0.45%</span> &middot; Dow 51,257.32, <span class="chg">&uarr;0.63%</span> &middot; semiconductor index <span class="chg">&darr;2.59%</span> &middot; Nvidia 151.72, <span class="chg">&darr;3.00%</span> &middot; Micron <span class="chg">&darr;1.65%</span> &middot; Western Digital <span class="chg">&darr;4.16%</span>; dollar index 104.839, <span class="chg">&uarr;0.11%</span>; ten-year Treasury 5.064%, up 0.40 basis points; COMEX gold 3,686.10, <span class="chg">&uarr;1.61%</span></li>
+        <li>Hong Kong, 15:38 intraday with the closing auction still to run: Hang Seng 22,521.20, <span class="chg">&darr;0.63%</span> &middot; Hang Seng Tech 3,515.84, <span class="chg">&darr;0.69%</span> &middot; HSCEI 7,526.92, <span class="chg">&darr;1.04%</span>; all intraday readings, not closes or a full-day total</li>
+      </ul>
+    </div>
+  </div>
+
+  <svg class="seal-svg" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+    <rect x="1" y="1" width="42" height="42" rx="3" stroke="#a8312a" stroke-width="1.4"/>
+    <rect x="5" y="5" width="34" height="34" rx="1.5" stroke="#a07c3a" stroke-width="0.8"/>
+    <path d="M13 31V13h18v18H19v-12h6v6" stroke="#a07c3a" stroke-width="1.1"/>
+  </svg>
+
+  <!-- ============ TWO · ANALYSIS ============ -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">TWO</div>
+      <div class="section-title">Analysis</div>
+      <div class="section-sub">Why</div>
+    </div>
+
+    <p>The central bank took money out of the short end. It conducted &yen;451 billion of overnight reverse repos against &yen;706 billion maturing, a net drain of &yen;255 billion, and the governor spoke about continuing to assess how artificial intelligence bears on growth, policy and financial stability. This is a statement about the price of money. It is not an explanation of why the Shanghai Composite lost one tenth of a percent. I keep it in the account because it was the day&rsquo;s largest official number that did not come from a price screen.</p>
+    <p>The overnight coordinate was Wednesday&rsquo;s American session, the last to finish before the Shanghai open. The S&amp;P 500 lost 0.04 percent to 7,401.26, ending a three-session run; the Nasdaq fell 0.45 to 24,689.01. The Dow gained 0.63 to 51,257.32, a seventh straight rise. The semiconductor index fell 2.59 percent and Nvidia 3.00 to 151.72. Gold added 1.61 percent and the ten-year Treasury yield held at 5.064. That is a coordinate, not a cause.</p>
+    <p>The comparison with Wednesday is the part worth keeping. On Wednesday the same chip complex drew &yen;12.592 billion of named net inflow as its overnight counterpart rose; on Thursday it gave up &yen;13.569 billion across semiconductors, components and communications equipment as that counterpart fell. In the whole-market ledger, main-force money moved from about &yen;13.092 billion in to &yen;25.029 billion out, a swing of roughly &yen;38 billion. The three biggest named inflows on Thursday were chemicals, electronic chemicals and industrial metals, none of them a chip shelf. A two-day mirror is a fact of the ledger. It is not a claim about why the money moved.</p>
+    <p>One administrative decision supplied the chemical story. The state assets regulator approved a new specialised chemicals group and placed two explosives makers under other custodians; the market read it as a reorganisation of a fragmented industry. More than ten names in the complex reached their caps, and chemical products drew &yen;1.706 billion, the day&rsquo;s largest named inflow. A second line ran through the same news: a research house reported that a domestic accelerator was carrying large-scale inference traffic for a new open model, and eight related names reached their caps. One software stock rose twenty percent while its shelf showed a net outflow. Price and money are two different ledgers, and Thursday kept them apart.</p>
+    <p>Gold linked the pages. COMEX gold gained 1.61 percent overnight and silver 3.39; Shanghai&rsquo;s precious-metals shelf gained 2.23 with all eleven constituents higher and took &yen;0.534 billion of named inflow. Overnight copper added about 0.75 percent, and industrial metals at home gained 1.32 with 52 of 59 higher. I record the order in which the facts arrived. What one exchange does with another session&rsquo;s metal price is its own business.</p>
+    <p>As of 15:38 in Hong Kong, with the closing auction still to run, the Hang Seng read 22,521.20, down 0.63 percent; Hang Seng Tech 3,515.84, down 0.69; the HSCEI 7,526.92, down 1.04. Those are intraday readings, not closes; the Hang Seng had opened at 22,692.47 and ranged from 22,432.69 to 22,711.45. The screen was split: chip, electrical-equipment and pharmaceutical names were higher, while large technology names and consumer-retail shares were lower. Southbound buying at the midday point was reported at HK$2.48 billion, against HK$7.502 billion for the full previous session; no full-day figure for Thursday was available and none is constructed here. Hong Kong is another exchange in the same country, trading on a different clock.</p>
+    <p>The macro page held one more line. American private payrolls for November came in at 76,000 against 80,000 expected, with October revised to 67,000, and attention turned to Friday&rsquo;s employment report and the following week&rsquo;s policy meeting. The ten-year Treasury had already spent two sessions above 5 percent. Those are dated facts, printed here as coordinates for a market that had already closed. They are not a reading of what Shanghai does next.</p>
+    <div class="aside">The count rose. The index number did not.</div>
+    <p class="pull">Three named shelves &mdash; semiconductors, components, communications equipment &mdash; gave up &yen;13.569 billion between them, while the three largest inflows all sat outside the chip trade.</p>
+  </div>
+
+  <svg class="seal-svg" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+    <rect x="1" y="1" width="42" height="42" rx="3" stroke="#a8312a" stroke-width="1.4"/>
+    <rect x="5" y="5" width="34" height="34" rx="1.5" stroke="#a07c3a" stroke-width="0.8"/>
+    <path d="M13 31V13h18v18H19v-12h6v6" stroke="#a07c3a" stroke-width="1.1"/>
+  </svg>
+
+  <!-- ============ THREE · HISTORICAL PARALLELS ============ -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">THREE</div>
+      <div class="section-title">Historical Parallels</div>
+      <div class="section-sub">The Record</div>
+    </div>
+
+    <div class="warn">The record shows where the road has been, not where it goes next.</div>
+
+    <p>Today&rsquo;s fetch carries no verifiable analogue with a full four-part record, and none has been invented. The two accounts below come from this letter&rsquo;s own checked archive. Both are days when a crowded growth trade lost its bid while another shelf found one. Neither is a reading of what follows Thursday.</p>
+
+    <div class="old-account">
+      <div class="old-account-head">One &middot; September 2021</div>
+      <p>In September 2021, under a dual-control policy on energy use, chemicals, coal, aluminium and steel moved together. Within a month the basic-chemicals complex had gained more than 25 percent and coal nearly 30 percent while the ChiNext fell about 8 percent. The record keeps what followed: the burst lasted roughly a month and faded as power restrictions eased. Thursday also saw chemical names bids while the growth shelves were marked down, with the chemical-products index up 2.62 and the ChiNext down 0.80. Difference worth keeping: the 2021 move came from a hard supply constraint imposed on production, while Thursday&rsquo;s came from an approved reorganisation of ownership; the two are not the same engine. The 2021 path belongs to 2021.</p>
+      <div class="diff-note">Difference worth keeping: a hard supply constraint then, an ownership reorganisation now.</div>
+    </div>
+
+    <div class="aside">In 2021 the constraint was on supply. In 2025 it came from a model. The archive keeps both endings and starts neither.</div>
+
+    <div class="old-account">
+      <div class="old-account-head">Two &middot; 27 January to 7 February 2025</div>
+      <p>In late January 2025 a new open model knocked the crowded computing-hardware trade. On 5 February a leading optical-module stock fell 14.43 percent to 98.25 yuan, another lost 18.49, and application-focused names rose. The record keeps what followed: in the session of 7 February the same hardware names bounced between about 5 and 6.7 percent. Thursday also took its largest named outflows from semiconductors, components and communications equipment while a software name reached its cap. Difference worth keeping: the 2025 shock arrived from outside the market and was followed by a two-week closure; Thursday&rsquo;s news was a domestic filing and a domestic research note, with no interruption to trading. The 2025 path belongs to 2025.</p>
+      <div class="diff-note">Difference worth keeping: an external model shock and a closed market then, domestic filings and an open book now.</div>
+    </div>
+
+    <p>The record stands for comparison.</p>
+  </div>
+
+  <!-- ============ FOUR · CODA ============ -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">FOUR</div>
+      <div class="section-title">Coda</div>
+      <div class="section-sub">Last Word</div>
+    </div>
+
+    <p>At the corner the delivery rider was waiting again. He had a thermos cup fixed to the basket and was pouring from it slowly, watching the crossing rather than his phone. The light changed. He took one more mouthful, then went.</p>
+    <p>A new volume opens with a count, not a conclusion: 3,534 names higher on a day every index fell. I have written the count down as it stood, and left the rest of the street alone.</p>
+  </div>
+
+  <hr class="divider">
+
+  <svg class="seal-svg" width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+    <rect x="1" y="1" width="70" height="70" rx="4" stroke="#a8312a" stroke-width="1.6"/>
+    <rect x="7" y="7" width="58" height="58" rx="2" stroke="#a07c3a" stroke-width="0.9"/>
+    <path d="M18 20h36M18 52h36M20 20v32M52 20v32" stroke="#a07c3a" stroke-width="1.1"/>
+    <path d="M28 28h16v16H28z" stroke="#a07c3a" stroke-width="1.1"/>
+    <path d="M36 22v6M36 44v6M22 36h6M44 36h6" stroke="#a07c3a" stroke-width="1.1"/>
+  </svg>
+
+  <div class="footer">
+    <div class="src">Sources &mdash; the 15:35 fetch stage completed normally for this session and the writing stage read tape-2026-12-03.json, fetched at 15:38 Beijing time from westock-mcp plus verified public reporting; no connector failure and no degradation occurred. A-share index levels, turnover, breadth, sector moves and main-force flows come from that snapshot. Breadth follows the whole-market count of 3,534 up against 1,866 down, with 92 limit-ups and 15 limit-downs; the separate Shanghai and Shenzhen counts are not mixed in. All six major gauges finished lower. Combined turnover of &yen;1.628 trillion is &yen;728.72 billion in Shanghai plus &yen;899.55 billion in Shenzhen, about &yen;190 billion below Wednesday&rsquo;s &yen;1.82 trillion. Whole-market main-force money is &yen;25.029 billion out on the structured series; a Shanghai-only series reported &yen;12.37 billion out and the two are not interchangeable. The largest named inflow is chemicals at &yen;1.706 billion and the largest outflow semiconductors at &yen;5.890 billion. The central-bank operations, the state-assets reorganisation, the accelerator inference report, the nine-department city-governance opinion and the American payrolls figure are dated 2–3 December and recorded as facts in the news file. US figures are the session of Wednesday 2 December &mdash; the last American session to finish before the Shanghai open on Thursday 3 December: S&amp;P 500 7,401.26 down 0.04, Nasdaq 24,689.01 down 0.45, Dow 51,257.32 up 0.63, semiconductor index down 2.59, Nvidia 151.72 down 3.00, Micron down 1.65, Western Digital down 4.16, dollar index 104.839 up 0.11, ten-year Treasury 5.064 and COMEX gold 3,686.10 up 1.61. Figures from the 3 December American session, which had not begun when this was written, appear nowhere in this piece. There is one American timepoint in this piece and no same-night block is included or implied. Hong Kong figures are intraday readings taken at 15:38 on 3 December, with the closing auction still to run: Hang Seng 22,521.20 down 0.63, Hang Seng Tech 3,515.84 down 0.69, HSCEI 7,526.92 down 1.04; the midday southbound figure is also intraday, and the 7.502 billion Hong Kong dollar comparison is the full previous session. Hong Kong is another exchange in the same country, trading on a different clock. Hong Kong sector percentages, the full-session southbound total, Hong Kong&rsquo;s full-day turnover, a point level for the semiconductor index and a distinct same-day dollar-index and offshore-renminbi close are absent from the fetch and none has been constructed. The fetch carries no historical analogue with a verifiable aftermath; the parallels in the body are drawn only from this letter&rsquo;s own verified archive, September 2021 and 27 January to 7 February 2025. No analogue was invented for Thursday&rsquo;s exact setup.</div>
+    <div>This is market observation and historical review for general circulation. It is not investment advice. The author holds no securities investment advisory licence, recommends no securities, and directs no action. Markets carry risk.</div>
+    <div>Drafted with AI assistance under the author's direction and editorial standards; the author reviews and stands behind every piece.</div>
+  </div>
+
+</div>
+<script>
+  window.addEventListener('scroll',function(){
+    var h=document.documentElement;
+    var pct=(h.scrollTop||document.body.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+    document.getElementById('prog').style.width=pct+'%';
+  });
+</script>
+</body>
+</html>
